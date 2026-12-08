@@ -1,0 +1,26 @@
+/* Caixa de funcionalidade */
+.card-ferramenta {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.45;
+  padding: var(--espaco-3);
+  text-align: center;
+  border-radius: var(--raio-sm);
+  background: linear-gradient(180deg, var(--cor-principal) 0%, var(--cor-destaque) 100%);
+  color: var(--cor-texto);
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  transition: transform var(--transicao);
+}
+/* Imagem da bomba no fundo da caixa. Substitua public/img/bomba.png */
+.card-ferramenta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../img/bomba.png") no-repeat right 6% center / auto 90%;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.card-ferramenta__nome { position: relative; }
+.card-ferramenta:hover { transform: translateY(-6px); }

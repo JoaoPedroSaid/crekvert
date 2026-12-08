@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570" font-family="Arial,sans-serif">
+  <rect width="900" height="570" fill="#f6f5f3"/>
+  <text x="40" y="47" font-size="27" font-weight="bold" fill="#2c2729">CrekVert — DER</text>
+  <text x="40" y="72" font-size="14" fill="#656265">Banco de dados relacional • Usuários, categorias e histórico</text>
+  <g fill="white" stroke="#bcb5b4"><rect x="40" y="105" width="310" height="192" rx="8"/><rect x="550" y="105" width="310" height="108" rx="8"/><rect x="270" y="350" width="360" height="187" rx="8"/></g>
+  <g fill="#ce411e"><path d="M48 105H342Q350 105 350 113V143H40V113Q40 105 48 105Z"/><path d="M558 105H852Q860 105 860 113V143H550V113Q550 105 558 105Z"/><path d="M278 350H622Q630 350 630 358V388H270V358Q270 350 278 350Z"/></g>
+  <g fill="white" font-weight="bold" font-size="17"><text x="55" y="130">usuarios</text><text x="565" y="130">categorias</text><text x="285" y="375">historico_conversoes</text></g>
+  <g fill="#302b2d" font-size="15">
+    <text x="55" y="167">PK   id</text><text x="55" y="193">UK   username</text><text x="55" y="219">UK   email</text><text x="55" y="245">        senha_hash</text><text x="55" y="271">        criado_em</text>
+    <text x="565" y="167">PK   slug</text><text x="565" y="193">        nome</text>
+    <text x="285" y="408">PK   id</text><text x="285" y="429">FK   usuario_id → usuarios.id</text><text x="285" y="450">FK   categoria_slug → categorias.slug</text><text x="285" y="471">        unidade_origem / unidade_destino</text><text x="285" y="492">        valor / resultado</text><text x="285" y="513">        criado_em</text>
+  </g>
+  <g stroke="#6f686b" fill="none" stroke-width="2"><path d="M195 297V320H350V350"/><path d="M705 213V320H550V350"/></g>
+  <g fill="#6f686b" font-size="14" font-weight="bold"><text x="208" y="314">1</text><text x="361" y="345">0..N</text><text x="717" y="231">1</text><text x="562" y="345">0..N</text></g>
+  <text x="40" y="553" fill="#656265" font-size="13">PK = chave primária • FK = chave estrangeira • UK = valor único</text>
+</svg>

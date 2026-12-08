@@ -1,0 +1,5 @@
+
+  logo.png         -> logo no header
+  bomba.png        -> bomba no fundo das caixas (PNG com fundo transparente)
+  home-banner.jpg  -> foto da mesa na home
+  footer-bg.png    -> imagem decorativa do rodape (canto direito)

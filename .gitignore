@@ -1,5 +1,6 @@
-.env
-config/conexao.php
-/vendor/
+config/.env
 *.log
-.vscode/
+.DS_Store
+
+# Cache local de cotações
+/config/cache/

@@ -1,0 +1,40 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--raio-sm);
+  font-weight: 600;
+  transition: background var(--transicao), color var(--transicao), transform var(--transicao);
+}
+.btn--principal { background: var(--cor-principal); color: var(--cor-texto); }
+.btn--principal:hover { background: var(--cor-destaque); }
+
+.btn--grande {
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  padding: 0.7rem 2.5rem;
+  border: 2px solid var(--cor-destaque);
+}
+
+/* Botão "pílula" com contorno (ex.: Ver mais do texto do projeto) */
+.btn-pill {
+  padding: 0.5rem 1.6rem;
+  border: 1px solid var(--cor-detalhes);
+  border-radius: var(--raio-pill);
+  color: var(--cor-cinza);
+  transition: color var(--transicao), border-color var(--transicao);
+}
+.btn-pill:hover { color: var(--cor-destaque); border-color: var(--cor-destaque); }
+
+/* Filtros da home */
+.filtro {
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--cor-detalhes);
+  border-radius: var(--raio-pill);
+  font-size: var(--fs-xs);
+  transition: color var(--transicao), background var(--transicao), border-color var(--transicao);
+}
+.filtro:hover { color: var(--cor-destaque); border-color: var(--cor-destaque); }
+.filtro.ativo { background: var(--cor-principal); border-color: var(--cor-principal); color: var(--cor-texto); }
+.filtro.ativo:hover { background: var(--cor-destaque); border-color: var(--cor-destaque); color: var(--cor-texto); }

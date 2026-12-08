@@ -1,0 +1,8 @@
+# Autoriza a raiz pública, sem expor listagem de diretórios.
+Options -Indexes
+AuthMerging Off
+Require all granted
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,73 @@
+.conversor { max-width: 760px; padding-block: var(--espaco-5) var(--espaco-6); }
+
+.voltar { color: var(--cor-cinza); font-size: var(--fs-sm); transition: color var(--transicao); }
+.voltar:hover { color: var(--cor-destaque); }
+
+.conversor__topo { margin: var(--espaco-4) 0 var(--espaco-5); text-align: center; }
+.conversor__topo h1 { font-size: var(--fs-2xl); font-weight: 400; line-height: 1.2; margin-block: var(--espaco-2); }
+.conversor__grupo {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  border-radius: var(--raio-pill);
+  background: var(--cor-principal);
+  font-size: var(--fs-xs);
+}
+
+/* Painel principal (a bomba aparece no fundo, como nas caixas da home) */
+.painel {
+  position: relative;
+  overflow: hidden;
+  background: var(--cor-detalhes);
+  border-radius: var(--raio-md);
+  padding: var(--espaco-5) var(--espaco-4);
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.painel > * { position: relative; }
+
+.painel__linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2) var(--espaco-3); }
+.painel__rotulo { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--cor-cinza); }
+
+.painel__campo {
+  min-width: 0;
+  background: var(--cor-fundo);
+  border: 1px solid transparent;
+  border-radius: var(--raio-sm);
+  padding: 0.75rem 1rem;
+  font-size: var(--fs-lg);
+  transition: border-color var(--transicao);
+}
+.painel__campo:hover, .painel__campo:focus { border-color: var(--cor-destaque); outline: none; }
+.painel__select { font-size: var(--fs-md); cursor: pointer; }
+.painel__resultado { color: var(--cor-destaque); font-weight: 600; overflow-x: auto; white-space: nowrap; }
+
+.painel__trocar {
+  justify-self: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--cor-principal);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  transition: background var(--transicao), transform var(--transicao);
+}
+.painel__trocar:hover { background: var(--cor-destaque); transform: rotate(180deg); }
+
+.painel__erro { color: #ff9a9a; font-size: var(--fs-sm); }
+.painel__nota { color: var(--cor-cinza); font-size: var(--fs-xs); }
+
+/* Outras conversões */
+.outras { margin-top: var(--espaco-6); }
+.outras h2 { font-size: var(--fs-lg); font-weight: 400; margin-bottom: var(--espaco-3); }
+.outras__lista { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.outras .filtro { display: inline-block; font-size: var(--fs-sm); padding: 0.25rem 1rem; }
+
+@media (max-width: 560px) {
+  .painel__linha { grid-template-columns: 1fr; }
+  .conversor__topo h1 { font-size: var(--fs-xl); }
+}
+
+.painel__salvar { display: flex; gap: var(--espaco-2); align-items: center; flex-wrap: wrap; }
+.painel__salvar p { flex-basis: 100%; }
+.painel__link { color: var(--cor-destaque); text-decoration: underline; }
+.painel__salvar button:disabled { opacity: .45; cursor: not-allowed; }

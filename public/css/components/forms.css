@@ -1,0 +1,17 @@
+.campo { margin-bottom: var(--espaco-3); }
+.campo__input {
+  width: 100%;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-cinza);
+  border-radius: var(--raio-pill);
+  padding: 0.35rem 1rem;
+  transition: border-color var(--transicao);
+}
+.campo__input::placeholder { color: var(--cor-texto); opacity: 0.9; }
+.campo__input:hover, .campo__input:focus { border-color: var(--cor-destaque); outline: none; }
+.campo--erro .campo__input { border-color: #ff5c5c; }
+.campo__erro { display: block; min-height: 1em; margin: 2px 0 0 1rem; font-size: var(--fs-xs); color: #ff7a7a; }
+
+.form-msg { margin-bottom: var(--espaco-3); font-size: var(--fs-sm); }
+.form-msg--erro { color: #ff7a7a; }
+.form-msg--ok { color: #7bd88f; }

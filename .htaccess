@@ -1,0 +1,3 @@
+# Apache 2.4 / XAMPP: apenas public/ deve ser acessível via HTTP.
+Options -Indexes
+Require all denied

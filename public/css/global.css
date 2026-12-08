@@ -1,0 +1,76 @@
+/* ===== Variáveis ===== */
+:root {
+  /* Cores */
+  --cor-fundo: #0E0E0F;
+  --cor-detalhes: #362F32;
+  --cor-cinza: #959696;
+  --cor-texto: #F0F4F5;
+  --cor-principal: #CE411E;
+  --cor-destaque: #F56325;
+
+  /* Tipografia */
+  --fonte-base: "Open Sans", system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.25rem;
+
+  /* Espaçamento */
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 1rem;
+  --espaco-4: 1.5rem;
+  --espaco-5: 2.5rem;
+  --espaco-6: 4rem;
+
+  /* Bordas */
+  --raio-sm: 6px;
+  --raio-md: 12px;
+  --raio-pill: 999px;
+
+  /* Layout */
+  --largura-max: 1100px;
+  --altura-header: 72px;
+  --transicao: 0.2s ease;
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-header) + 16px); }
+
+body {
+  font-family: var(--fonte-base);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+:focus-visible { outline: 2px solid var(--cor-destaque); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ===== Utilitários ===== */
+.container { width: 100%; max-width: var(--largura-max); margin-inline: auto; padding-inline: var(--espaco-3); }
+.texto-destaque { color: var(--cor-destaque); }
+.texto-suave { color: var(--cor-cinza); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+[hidden] { display: none !important; }

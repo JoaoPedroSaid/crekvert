@@ -1,0 +1,13 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--cor-fundo);
+  padding-block: var(--espaco-5);
+  text-align: center;
+}
+
+.footer__copy { margin-bottom: var(--espaco-1); }
+.footer__links { display: flex; justify-content: center; gap: var(--espaco-4); }
+.footer__links a { transition: color var(--transicao); }
+.footer__links a:hover { color: var(--cor-destaque); }
+.footer__link--suave { color: var(--cor-cinza); }
