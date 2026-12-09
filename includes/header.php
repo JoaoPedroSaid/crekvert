@@ -35,34 +35,109 @@ $cssPagina = $cssPagina ?? [];
 <body>
 <header class="header">
   <div class="header__inner">
-    <div class="header__esquerda">
-      <a href="<?= BASE_URL ?>/index.php" class="logo" aria-label="CrekVert - página inicial">
-        <img src="<?= BASE_URL ?>/img/logo.png" alt="CrekVert" class="logo__img"
-             onerror="this.style.display='none'; this.nextElementSibling.hidden=false">
-        <span class="logo__texto" hidden>CREKVERT</span>
-      </a>
+
+    <a href="<?= BASE_URL ?>/index.php" class="logo" aria-label="Página inicial">
+      <img src="<?= BASE_URL ?>/img/logo.png" alt="CrekVert" class="logo__img"
+           onerror="this.style.display='none'; this.nextElementSibling.hidden=false">
+      <span class="logo__texto" hidden>CREKVERT</span>
+    </a>
+
+    <button type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menu"
+            aria-controls="header-menu"
+            aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="header__menu" id="header-menu">
+
       <nav aria-label="Navegação principal">
         <ul class="nav">
-          <li><a href="<?= BASE_URL ?>/index.php?ver=todas#ferramentas" class="nav__link" data-nav-ferramentas>Ferramentas</a></li>
-          <li><a href="<?= BASE_URL ?>/index.php#sobre" class="nav__link">Saiba mais</a></li>
+          <li>
+            <a href="<?= BASE_URL ?>/index.php?ver=todas#ferramentas"
+               class="nav__link" data-nav-ferramentas>
+              Ferramentas
+            </a>
+          </li>
+
+          <li>
+            <a href="<?= BASE_URL ?>/index.php#sobre" class="nav__link">
+              Saiba mais
+            </a>
+          </li>
         </ul>
       </nav>
-    </div>
 
-    <div class="header__direita">
-      <?php if ($logado): ?>
-        <a href="<?= BASE_URL ?>/historico.php" class="nav__pill">Histórico</a>
-      <?php endif; ?>
-      <?php if (!$logado): ?>
-        <a href="<?= BASE_URL ?>/login.php" class="nav__link">Fazer login</a>
-      <?php endif; ?>
-      <a href="<?= BASE_URL . ($logado ? '/perfil.php' : '/login.php') ?>" class="avatar"
-         aria-label="<?= $logado ? 'Minha conta' : 'Fazer login' ?>">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" fill="currentColor"/>
-          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/>
-        </svg>
-      </a>
+      <div class="header__direita">
+
+        <?php if ($logado): ?>
+          <a href="<?= BASE_URL ?>/historico.php" class="nav__pill">
+            Histórico
+          </a>
+        <?php else: ?>
+          <a href="<?= BASE_URL ?>/login.php" class="nav__link">
+            Fazer login
+          </a>
+        <?php endif; ?>
+
+        <a href="<?= BASE_URL . ($logado ? '/perfil.php' : '/login.php') ?>"
+           class="avatar"
+           aria-label="<?= $logado ? 'Minha conta' : 'Fazer login' ?>">
+
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="currentColor"/>
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/>
+          </svg>
+
+        </a>
+
+      </div>
+
     </div>
   </div>
 </header>
+
+<script>
+  (() => {
+    const header = document.querySelector('.header');
+    const botao = document.getElementById('menu-toggle');
+    const menu = document.getElementById('header-menu');
+
+    function alterarMenu(aberto) {
+      header.classList.toggle('menu-aberto', aberto);
+      botao.setAttribute('aria-expanded', String(aberto));
+      botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    botao.addEventListener('click', () => {
+      alterarMenu(!header.classList.contains('menu-aberto'));
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => alterarMenu(false));
+    });
+
+    document.addEventListener('click', evento => {
+      if (!header.contains(evento.target)) {
+        alterarMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', evento => {
+      if (evento.key === 'Escape' && header.classList.contains('menu-aberto')) {
+        alterarMenu(false);
+        botao.focus();
+      }
+    });
+
+    window.matchMedia('(max-width: 768px)').addEventListener('change', () => {
+      alterarMenu(false);
+    });
+
+    header.classList.add('header--js');
+  })();
+</script>
