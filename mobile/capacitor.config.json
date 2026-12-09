@@ -1,0 +1,9 @@
+{
+  "appId": "com.thecreks.crekvert",
+  "appName": "CrekVert",
+  "webDir": "www",
+  "server": {
+    "url": "https://crekvert.alwaysdata.net",
+    "cleartext": false
+  }
+}

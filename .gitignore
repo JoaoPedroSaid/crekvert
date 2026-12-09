@@ -4,3 +4,29 @@ config/.env
 
 # Cache local de cotações
 /config/cache/
+
+# Credenciais
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+
+# Android Studio e Gradle
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+
+# Assinaturas Android
+*.jks
+*.keystore
+
+# APKs e bundles compilados
+*.apk
+*.aab
+
+# Logs
+*.log

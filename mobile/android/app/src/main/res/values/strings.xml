@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CrekVert</string>
+    <string name="title_activity_main">CrekVert</string>
+    <string name="package_name">com.thecreks.crekvert</string>
+    <string name="custom_url_scheme">com.thecreks.crekvert</string>
+</resources>
