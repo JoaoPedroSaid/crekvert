@@ -5,56 +5,96 @@ require_once __DIR__ . '/../config/env.php';
 
 class CotacaoIndisponivel extends RuntimeException {}
 
-/** Consulta cotações de referência em BRL e mantém cache por 60 segundos. */
+/** Cache-aside com fallback temporário para a última cotação válida. */
 final class Cotacoes
 {
     private const URL = 'https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,GBP-BRL,JPY-BRL';
     private const MOEDAS = ['USD', 'EUR', 'GBP', 'JPY'];
     private const CACHE = __DIR__ . '/../config/cache/cotacoes.json';
-    private const TTL = 60;
+    private const TTL = 300;
+    private const MAX_IDADE = 86400;
+    private const RETENTATIVA = 60;
+    private static ?array $info = null;
 
-    /** @return array<string, float> */
+    public static function info(): ?array { return self::$info; }
+    public static function limparInfo(): void { self::$info = null; }
+
+    private static function lerCache(): ?array
+    {
+        $cache = json_decode((string) @file_get_contents(self::CACHE), true);
+        if (!is_array($cache) || !is_int($cache['obtido_em'] ?? null)
+            || $cache['obtido_em'] > time() || !self::validarTaxas($cache['taxas'] ?? null)) {
+            return null;
+        }
+        return $cache;
+    }
+
+    private static function retornar(array $cache, bool $desatualizada): array
+    {
+        self::$info = ['obtido_em' => $cache['obtido_em'], 'desatualizada' => $desatualizada];
+        return $cache['taxas'];
+    }
+
+    /** Escrita atômica: leitores nunca recebem um JSON parcialmente gravado. */
+    private static function gravar(array $cache): void
+    {
+        $tmp = @tempnam(dirname(self::CACHE), 'cotacao-');
+        if ($tmp === false) return;
+        $json = json_encode($cache);
+        if ($json !== false && @file_put_contents($tmp, $json) === strlen($json)) {
+            @chmod($tmp, 0600);
+            if (@rename($tmp, self::CACHE)) return;
+        }
+        @unlink($tmp);
+    }
+
     public static function taxas(): array
     {
-        $cache = is_file(self::CACHE) ? json_decode((string) @file_get_contents(self::CACHE), true) : null;
-        if (is_array($cache) && is_int($cache['obtido_em'] ?? null)) {
-            $idade = time() - $cache['obtido_em'];
-            if ($idade >= 0 && $idade < self::TTL) {
-                $taxas = $cache['taxas'] ?? null;
-                if (self::validarTaxas($taxas)) {
-                    return $taxas;
-                }
-            }
+        self::limparInfo();
+        $cache = self::lerCache();
+        if ($cache !== null && time() - $cache['obtido_em'] < self::TTL) {
+            return self::retornar($cache, false);
         }
-
-        $dados = json_decode(self::consultar(), true);
-        if (!is_array($dados)) {
-            throw new CotacaoIndisponivel('Resposta de câmbio inválida.');
-        }
-
-        $taxas = ['BRL' => 1.0];
-        foreach (self::MOEDAS as $moeda) {
-            $bid = $dados[$moeda . 'BRL']['bid'] ?? null;
-            if (!is_numeric($bid)) {
-                throw new CotacaoIndisponivel('Cotação indisponível.');
-            }
-            $taxas[$moeda] = (float) $bid;
-        }
-        if (!self::validarTaxas($taxas)) {
-            throw new CotacaoIndisponivel('Cotação inválida.');
-        }
-
-        // Se o cache não puder ser escrito, a cotação ainda funciona.
         $dir = dirname(self::CACHE);
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0700, true);
+        if (!is_dir($dir)) @mkdir($dir, 0700, true);
+        // Serializa atualizações concorrentes; releitura após obter o lock.
+        $lock = @fopen(self::CACHE . '.lock', 'c');
+        $bloqueado = $lock !== false && @flock($lock, LOCK_EX);
+        try {
+            $cache = self::lerCache() ?? $cache;
+            if ($cache !== null && time() - $cache['obtido_em'] < self::TTL) {
+                return self::retornar($cache, false);
+            }
+            if ($cache !== null && time() - $cache['obtido_em'] <= self::MAX_IDADE
+                && is_int($cache['falha_em'] ?? null) && $cache['falha_em'] <= time()
+                && time() - $cache['falha_em'] < self::RETENTATIVA) {
+                return self::retornar($cache, true);
+            }
+            try {
+                $dados = json_decode(self::consultar(), true);
+                $taxas = ['BRL' => 1.0];
+                foreach (self::MOEDAS as $moeda) {
+                    $bid = $dados[$moeda . 'BRL']['bid'] ?? null;
+                    if (!is_numeric($bid)) throw new CotacaoIndisponivel('Cotação indisponível.');
+                    $taxas[$moeda] = (float) $bid;
+                }
+                if (!self::validarTaxas($taxas)) throw new CotacaoIndisponivel('Cotação inválida.');
+                $novo = ['obtido_em' => time(), 'taxas' => $taxas];
+                if ($bloqueado) self::gravar($novo);
+                return self::retornar($novo, false);
+            } catch (CotacaoIndisponivel $ex) {
+                if ($cache === null || time() - $cache['obtido_em'] > self::MAX_IDADE) throw $ex;
+                error_log('CrekVert: usando cache de câmbio após falha da API.');
+                $cache['falha_em'] = time();
+                if ($bloqueado) self::gravar($cache);
+                return self::retornar($cache, true);
+            }
+        } finally {
+            if ($lock !== false) {
+                if ($bloqueado) flock($lock, LOCK_UN);
+                fclose($lock);
+            }
         }
-        @file_put_contents(
-            self::CACHE,
-            json_encode(['obtido_em' => time(), 'taxas' => $taxas]),
-            LOCK_EX
-        );
-        return $taxas;
     }
 
     private static function validarTaxas(mixed $taxas): bool
@@ -87,8 +127,8 @@ final class Cotacoes
             curl_setopt_array($curl, [
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_HTTPHEADER => $headers,
-                CURLOPT_CONNECTTIMEOUT => 5,
-                CURLOPT_TIMEOUT => 10,
+                CURLOPT_CONNECTTIMEOUT => 2,
+                CURLOPT_TIMEOUT => 3,
                 CURLOPT_FOLLOWLOCATION => false,
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_SSL_VERIFYHOST => 2,
@@ -102,7 +142,7 @@ final class Cotacoes
                 'http' => [
                     'method' => 'GET',
                     'header' => implode("\r\n", $headers),
-                    'timeout' => 10,
+                    'timeout' => 3,
                     'follow_location' => 0,
                     'ignore_errors' => true,
                 ],

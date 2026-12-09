@@ -8,6 +8,7 @@
   const para = document.getElementById('para');
   const resultado = document.getElementById('resultado');
   const erro = document.getElementById('erro');
+  const cotacaoStatus = document.getElementById('cotacao-status');
   const salvar = document.getElementById('salvar-conversao');
   const salvarMsg = document.getElementById('salvar-msg');
   let conversaoAtual = null;
@@ -23,11 +24,23 @@
     erro.hidden = !msg;
   }
 
+  function mostrarCotacao(info) {
+    if (!cotacaoStatus) return;
+    cotacaoStatus.hidden = !info;
+    cotacaoStatus.textContent = '';
+    if (!info) return;
+    const data = new Date(info.obtido_em * 1000).toLocaleString('pt-BR');
+    cotacaoStatus.textContent = (info.desatualizada
+      ? 'Atenção: serviço de câmbio indisponível. Usando cotação armazenada. '
+      : '') + 'Última consulta bem-sucedida: ' + data + '.';
+  }
+
   function invalidar() {
     clearTimeout(temporizador);
     ++ultimaRequisicao;
     controlador?.abort();
     mostrarErro('');
+    mostrarCotacao(null);
     resultado.textContent = '—';
     conversaoAtual = null;
     if (salvar) salvar.disabled = true;
@@ -51,6 +64,7 @@
         return;
       }
       resultado.textContent = formato.format(dados.resultado);
+      mostrarCotacao(dados.cotacao);
       conversaoAtual = { id, params };
       if (salvar) salvar.disabled = salvando;
     } catch (ex) {
@@ -89,6 +103,7 @@
       }
       if (conversaoAtual === atual) {
         resultado.textContent = formato.format(dados.resultado);
+        mostrarCotacao(dados.cotacao);
         conversaoAtual = null; // evita duplicação por clique repetido
         salvarMsg.textContent = 'Conversão salva no histórico!';
       } else {

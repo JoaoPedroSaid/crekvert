@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 }
 try {
     $conversao = processar_conversao($_GET);
-    json_resposta(['resultado' => $conversao['resultado']]);
+    json_resposta(['resultado' => $conversao['resultado'], 'cotacao' => Cotacoes::info()]);
 } catch (InvalidArgumentException $ex) {
     json_resposta(['erro' => $ex->getMessage()], 422);
 } catch (CotacaoIndisponivel $ex) {

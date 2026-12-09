@@ -56,7 +56,8 @@ function opcoes(array $unidades, string $selecionada): void
 
     <p class="painel__erro" id="erro" role="alert" hidden></p>
     <?php if ($cat['tipo'] === 'moeda'): ?>
-      <p class="painel__nota">Cotação de referência da AwesomeAPI (compra), com cache de até 1 minuto. Não inclui taxas de câmbio.</p>
+      <p class="painel__nota" id="cotacao-status" role="status" hidden></p>
+      <p class="painel__nota">Cotação de referência da AwesomeAPI (compra), com cache de 5 minutos. Em caso de falha, pode ser usada uma consulta anterior de até 24 horas. Não inclui taxas de câmbio.</p>
     <?php endif; ?>
     <div class="painel__salvar">
       <?php if ($logado): ?>

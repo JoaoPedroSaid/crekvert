@@ -21,7 +21,7 @@ try {
     // Nunca confia em resultado ou usuário enviado pelo cliente.
     $conversao = processar_conversao($_POST);
     Historico::salvar($id, $conversao);
-    json_resposta(['resultado' => $conversao['resultado'], 'mensagem' => 'Conversão salva!'], 201);
+    json_resposta(['resultado' => $conversao['resultado'], 'cotacao' => Cotacoes::info(), 'mensagem' => 'Conversão salva!'], 201);
 } catch (InvalidArgumentException $ex) {
     json_resposta(['erro' => $ex->getMessage()], 422);
 } catch (CotacaoIndisponivel $ex) {

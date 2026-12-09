@@ -9,6 +9,7 @@ class Conversor
 {
     public static function converter(string $slug, string $de, string $para, float $valor): float
     {
+        Cotacoes::limparInfo();
         $cat = obter_categoria($slug);
         if ($cat === null || !isset($cat['unidades'][$de], $cat['unidades'][$para])) {
             throw new InvalidArgumentException('Conversão ou unidade inválida.');
